@@ -4,7 +4,6 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/pagination";
 import { Pagination } from "swiper/modules";
-
 import Link from "next/link";
 import { Button } from "@/app/components/ui/button";
 import {
@@ -18,6 +17,7 @@ import { Badge } from "@/app/components/ui/badge";
 import { CheckCircle, Star, MapPin, Phone } from "lucide-react";
 import Navigation from "@/app/components/navigation";
 import Footer from "@/app/components/footer";
+import { GradientCard } from "./components/ui/gradient";
 
 const testimonials = [
   {
@@ -168,7 +168,7 @@ export default function Home() {
                 className="px-10 py-4 text-lg font-semibold shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300 bg-gradient-to-r from-primary to-primary/90"
                 asChild
               >
-                <Link href="/contact">
+                <Link href="/Journey">
                   <span className="flex items-center space-x-2">
                     <span>Get Free Assessment</span>
                     <span className="text-xl">→</span>
@@ -296,6 +296,7 @@ export default function Home() {
 
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
               <Card className="text-center border-0 shadow-lg hover:shadow-xl transition-all duration-300 bg-background">
+              
                 <CardHeader className="pb-6">
                   <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
                     <Star className="h-8 w-8 text-primary" />
@@ -434,45 +435,44 @@ export default function Home() {
 
       {/* Final CTA */}
       <section className="py-24 bg-gradient-to-r from-primary to-primary/90 text-primary-foreground relative overflow-hidden">
-  <div className="absolute inset-0 bg-black/10"></div>
-  <div className="container mx-auto px-4 relative z-10">
-    <div className="max-w-4xl mx-auto text-center">
-      <h2 className="text-4xl md:text-6xl font-bold mb-8 leading-tight">
-        Ready to Start Your Journey?
-      </h2>
-      <p className="text-xl md:text-2xl mb-12 opacity-95 leading-relaxed max-w-3xl mx-auto">
-        Book a free consultation with our experts in Colombo or Chennai
-        and take the first step toward your global education
-      </p>
-      <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
-        <Button
-          size="lg"
-          variant="secondary"
-          className="px-10 py-4 text-lg font-semibold shadow-xl hover:shadow-2xl transition-all duration-300"
-          asChild
-        >
-          <Link href="/contact" aria-label="Book a free consultation">
-            Book a Consultation (Colombo/Chennai)
-          </Link>
-        </Button>
-        <Button
-          size="lg"
-          variant="outline"
-          className="px-10 py-4 text-lg font-semibold border-2 border-primary-foreground/30 hover:bg-primary-foreground/10 transition-all duration-300"
-          asChild
-        >
-          <Link href="tel:+94112345678" aria-label="Call us now">
-            <span className="flex items-center">
-              <Phone className="h-5 w-5 mr-2" />
-              Call Us Now
-            </span>
-          </Link>
-        </Button>
-      </div>
-    </div>
-  </div>
-</section>
-
+        <div className="absolute inset-0 bg-black/10"></div>
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="max-w-4xl mx-auto text-center">
+            <h2 className="text-4xl md:text-6xl font-bold mb-8 leading-tight">
+              Ready to Start Your Journey?
+            </h2>
+            <p className="text-xl md:text-2xl mb-12 opacity-95 leading-relaxed max-w-3xl mx-auto">
+              Book a free consultation with our experts in Colombo or Chennai
+              and take the first step toward your global education
+            </p>
+            <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
+              <Button
+                size="lg"
+                variant="secondary"
+                className="px-10 py-4 text-lg font-semibold shadow-xl hover:shadow-2xl transition-all duration-300"
+                asChild
+              >
+                <Link href="/contact" aria-label="Book a free consultation">
+                  Book a Consultation (Colombo/Chennai)
+                </Link>
+              </Button>
+              <Button
+                size="lg"
+                variant="outline"
+                className="px-10 py-4 text-lg font-semibold border-2 border-primary-foreground/30 hover:bg-primary-foreground/10 transition-all duration-300"
+                asChild
+              >
+                <Link href="tel:+94112345678" aria-label="Call us now">
+                  <span className="flex items-center">
+                    <Phone className="h-5 w-5 mr-2" />
+                    Call Us Now
+                  </span>
+                </Link>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <Footer />
     </div>
