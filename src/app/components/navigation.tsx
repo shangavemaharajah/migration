@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { Button } from "@/app/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/app/components/ui/sheet";
-import { Menu, Phone, Mail, ChevronDown } from "lucide-react";
+import { Menu, Phone, Mail } from "lucide-react";
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -31,7 +31,7 @@ export default function Navigation() {
   ];
 
   return (
-    <nav className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur-xl supports-[backdrop-filter]:bg-background/80 shadow-sm">
+    <nav className="sticky top-0 z-50 w-full border border-white/20 bg-white/10 backdrop-blur-md shadow-md">
       <div className="container mx-auto px-4">
         <div className="flex h-18 items-center justify-between">
           {/* Logo */}
@@ -44,16 +44,15 @@ export default function Navigation() {
 
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center space-x-10">
-            {navItems.map((item) => (
+            {navItems.map((item) =>
               item.name === "Services" ? (
                 <NavigationMenu key={item.name}>
                   <NavigationMenuList>
                     <NavigationMenuItem>
                       <NavigationMenuTrigger className="text-foreground hover:text-primary transition-colors font-medium text-base">
                         {item.name}
-                        <ChevronDown className="h-4 w-4 ml-1" />
                       </NavigationMenuTrigger>
-                      <NavigationMenuContent>
+                      <NavigationMenuContent className="bg-white/10 backdrop-blur-md border border-white/10 shadow-xl rounded-xl">
                         <div className="grid gap-3 p-6 w-[400px]">
                           {serviceItems.map((service) => (
                             <NavigationMenuLink key={service.name} asChild>
@@ -85,7 +84,7 @@ export default function Navigation() {
                   <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
                 </Link>
               )
-            ))}
+            )}
           </div>
 
           {/* Desktop CTA */}
@@ -109,7 +108,7 @@ export default function Navigation() {
             </SheetTrigger>
             <SheetContent side="right" className="w-[300px] sm:w-[400px] bg-background/95 backdrop-blur-xl">
               <div className="flex flex-col space-y-6 mt-8">
-                {navItems.map((item) => (
+                {navItems.map((item) =>
                   item.name === "Services" ? (
                     <div key={item.name} className="space-y-4">
                       <div className="text-xl font-medium text-primary">{item.name}</div>
@@ -137,7 +136,7 @@ export default function Navigation() {
                       {item.name}
                     </Link>
                   )
-                ))}
+                )}
                 <div className="pt-6 border-t">
                   <div className="flex items-center space-x-2 text-sm text-muted-foreground mb-4">
                     <Phone className="h-4 w-4" />
